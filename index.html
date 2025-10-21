@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Royal Diwali Card for Kanishka</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Playfair Display', serif;
+    background: #2b0036;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* Card Container */
+  .card {
+    background: linear-gradient(145deg, #3d0050, #1a0030);
+    border-radius: 20px;
+    padding: 30px 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid #ffd700;
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 2em;
+    background: linear-gradient(90deg, #ffd700, #fff3b0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 8px #ffd700, 0 0 15px #fff3b0;
+    margin-bottom: 20px;
+    animation: titleGlow 3s infinite alternate;
+  }
+
+  @keyframes titleGlow {
+    0% { text-shadow: 0 0 8px #ffd700, 0 0 15px #fff3b0; }
+    50% { text-shadow: 0 0 15px #fff3b0, 0 0 30px #ffd700; }
+    100% { text-shadow: 0 0 20px #ffd700, 0 0 40px #fff3b0; }
+  }
+
+  .letter p {
+    font-size: 1em;
+    line-height: 1.5em;
+    color: #fdf6e3;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* Golden Diya */
+  .diya {
+    width: 30px;
+    height: 45px;
+    background: radial-gradient(circle at top, #ffd700, #fff3b0);
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 20px #ffd700, 0 0 35px #fff3b0, 0 0 60px #ffd700;
+    animation: gentleFlicker 2s infinite alternate ease-in-out;
+  }
+
+  @keyframes gentleFlicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+    50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1); opacity: 0.85; }
+  }
+
+  /* Fireworks */
+  .firework {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd700, #fff3b0, transparent);
+    width: 4px;
+    height: 4px;
+    opacity: 0.7;
+    animation: explode linear infinite;
+  }
+
+  @keyframes explode {
+    0% { transform: translate(0,0) scale(0.5); opacity: 0.7; }
+    50% { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+  }
+
+  /* Floating Lamps */
+  .lamp {
+    position: absolute;
+    width: 15px;
+    height: 25px;
+    background: radial-gradient(circle at top, #ffd700, #fff3b0);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 10px #ffd700, 0 0 15px #fff3b0;
+    animation: floatLamp linear infinite;
+  }
+
+  @keyframes floatLamp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-50vh) scale(1); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Happy Diwali Kanishka 🪔</h1>
+  <div class="letter" id="letterContainer"></div>
+  <div class="diya"></div>
+</div>
+
+<script>
+const letter = `Tumhare baare mein kuch bhi likhna kam sa lagta hai. Main jab bhi koi upma tumhare naam se jodta hoon, us upma se juda sandarbh bhi feeka lagta hai. Kam pad jaata hai sansaar ka sabse khoobsurat shabd. Tere junoon mein likhe sau-sau panne bhi chhote lagte hain.
+
+Har wo shabd jo tumhari tareef mein likha toh gaya par kabhi bayan nahi kiya gaya, adhura lagta hai. Meri saari kavitaayein ya toh tumhare liye likhi gayi hain, ya tumse jude prasang hain, ya tumhe dhanyavaad dete geet.
+
+Kul milaakar meri saari kavitaayein tumhare baare mein kam, tumhare liye zyada hain — aur ye kehne bhar se hi jeevan poora lagta hai.
+
+Iss Diwali, main chahta hoon ke tumhara har pal ek shant sa diya ho, jo dheere-dheere roshni failaye aur har chhoti si chinta ko mita de. Tumhari khushi mere liye ek aisi roshni hai, jo kabhi bujh nahi sakti... 
+Happy Diwali cutie..🪔`;
+
+const container = document.getElementById('letterContainer');
+const lines = letter.split('\n');
+lines.forEach((line, idx) => {
+  const p = document.createElement('p');
+  p.textContent = line;
+  p.style.animationDelay = `${idx * 1.2}s`; // faster for mobile
+  container.appendChild(p);
+});
+
+// Fireworks
+for(let i=0; i<20; i++){
+  const firework = document.createElement('div');
+  firework.className = 'firework';
+  const x = (Math.random()*150 - 75) + 'px';
+  const y = (Math.random()*150 - 75) + 'px';
+  firework.style.setProperty('--x', x);
+  firework.style.setProperty('--y', y);
+  firework.style.width = firework.style.height = `${3 + Math.random()*5}px`;
+  firework.style.animationDuration = `${1 + Math.random()*1.5}s`;
+  firework.style.left = `${Math.random()*100}%`;
+  firework.style.top = `${Math.random()*40}%`;
+  document.body.appendChild(firework);
+}
+
+// Floating Lamps
+for(let i=0; i<10; i++){
+  const lamp = document.createElement('div');
+  lamp.className = 'lamp';
+  lamp.style.width = lamp.style.height = `${12 + Math.random()*10}px`;
+  lamp.style.left = `${Math.random()*100}%`;
+  lamp.style.animationDuration = `${4 + Math.random()*4}s`;
+  lamp.style.animationDelay = `${Math.random()*4}s`;
+  document.body.appendChild(lamp);
+}
+</script>
+
+</body>
+</html>
